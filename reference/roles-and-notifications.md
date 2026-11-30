@@ -2,7 +2,7 @@
 title: 誰能做什麼與相關通知
 type: reference
 audience: 團長、主辦、場主、球員
-updated: 2026-11-21
+updated: 2026-11-30
 ---
 
 # 誰能做什麼與相關通知
