@@ -1,19 +1,23 @@
 ---
 title: APT 支援中心
 type: reference
-audience: 團長、主辦、球員
-updated: 2026-11-19
+audience: 團長、主辦、球員、球友
+updated: 2026-12-02
 ---
 
 # APT 支援中心
 
-APT App 的使用說明，依[Diátaxis](https://diataxis.fr/)的方式分成教學、操作指南、參考資料、觀念說明四類整理；目前收錄 DUPR 帳號連結與 DUPR 成績上傳兩個主題。請依你現在的需要挑一類看。
+APT App 的使用說明，依[Diátaxis](https://diataxis.fr/)的方式分成教學、操作指南、參考資料、觀念說明四類整理；目前收錄 DUPR 帳號連結、DUPR 成績上傳與訂場三個主題。請依你現在的需要挑一類看。
 
 ## 教學（第一次使用，從頭跟著做）
 
 ### DUPR 成績上傳
 
 - [第一次上傳 DUPR 成績（團長）](tutorials/dupr-first-upload.md)：從申請俱樂部認證、建立含 DUPR 組別的活動、輸入比分，到結束活動、在上傳區把成績送出，一次走完。
+
+### 訂場
+
+- [第一次訂場（球友）](tutorials/first-court-booking.md)：從找場館、選時段、加購、付款，到邀請同行者、開門進場，一次走完。
 
 ## 操作指南（遇到特定狀況時怎麼做）
 
@@ -32,6 +36,14 @@ APT App 的使用說明，依[Diátaxis](https://diataxis.fr/)的方式分成教
 - [從通知前往上傳區](how-to/from-notification-to-upload.md)：收到上傳提醒後怎麼前往上傳區。
 - [DUPR 認證被退回後重新申請](how-to/reapply-after-rejection.md)：依退回理由調整後重新申請。
 
+### 訂場
+
+- [取消訂位與退款](how-to/cancel-booking-and-refund.md)：怎麼取消訂位、取消期限與退款怎麼進行。
+- [填寫發票資訊](how-to/fill-invoice-info.md)：手機條碼、捐贈、公司統編或會員載具怎麼選、怎麼填。
+- [付款沒有成功怎麼辦](how-to/booking-payment-problems.md)：付款失敗、逾時、確認中或已付款但訂位沒成立時的處理。
+- [邀請同行者](how-to/invite-booking-companions.md)：邀請會員一起打球、回覆邀請、退出訂位。
+- [用會員 QR Code 開門進場](how-to/enter-venue-with-qr.md)：開門步驟、開門時段與打不開門時怎麼辦。
+
 ## 參考資料（查表用）
 
 ### DUPR 帳號連結
@@ -44,6 +56,10 @@ APT App 的使用說明，依[Diátaxis](https://diataxis.fr/)的方式分成教
 
 - [誰能做什麼與相關通知](reference/roles-and-notifications.md)：各角色能做的事、球員看得到什麼、相關通知一覽。
 - [比分賽制與上傳區狀態](reference/score-format-and-upload-states.md)：比分賽制與詢問規則、上傳區各狀態與數字的意思。
+
+### 訂場
+
+- [訂位相關狀態一覽](reference/booking-statuses.md)：訂位、付款、時段與同行者邀請各狀態的意思。
 
 ## 觀念說明（為什麼這樣設計）
 
