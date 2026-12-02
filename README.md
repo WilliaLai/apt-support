@@ -1,7 +1,7 @@
 ---
 title: APT 支援中心
 type: reference
-audience: 團長、主辦、球員、球友
+audience: 團長、主辦、球員、球友、館方人員
 updated: 2026-12-02
 ---
 
@@ -18,6 +18,7 @@ APT App 的使用說明，依[Diátaxis](https://diataxis.fr/)的方式分成教
 ### 訂場
 
 - [第一次訂場（球友）](tutorials/first-court-booking.md)：從找場館、選時段、加購、付款，到邀請同行者、開門進場，一次走完。
+- [館方後台入門（館方人員）](tutorials/venue-admin-getting-started.md)：進入館方後台，認識日曆、訂位詳情、待辦與設定。
 
 ## 操作指南（遇到特定狀況時怎麼做）
 
@@ -43,6 +44,10 @@ APT App 的使用說明，依[Diátaxis](https://diataxis.fr/)的方式分成教
 - [付款沒有成功怎麼辦](how-to/booking-payment-problems.md)：付款失敗、逾時、確認中或已付款但訂位沒成立時的處理。
 - [邀請同行者](how-to/invite-booking-companions.md)：邀請會員一起打球、回覆邀請、退出訂位。
 - [用會員 QR Code 開門進場](how-to/enter-venue-with-qr.md)：開門步驟、開門時段與打不開門時怎麼辦。
+- [館方代訂](how-to/venue-proxy-booking.md)：館方人員替客人建立訂位（免費、不含加購）。
+- [館方取消訂位](how-to/venue-cancel-booking.md)：館方取消訂位、填取消原因，以及之後的退款。
+- [封場／維修](how-to/venue-block-court.md)：封場、每週重複封場與撤銷封場。
+- [發票開立失敗時重試](how-to/venue-retry-invoice.md)：在待辦裡重試開立發票。
 
 ## 參考資料（查表用）
 
@@ -60,6 +65,7 @@ APT App 的使用說明，依[Diátaxis](https://diataxis.fr/)的方式分成教
 ### 訂場
 
 - [訂位相關狀態一覽](reference/booking-statuses.md)：訂位、付款、時段與同行者邀請各狀態的意思。
+- [館方後台狀態與通知一覽](reference/venue-admin-statuses-and-notifications.md)：館方能做的事、訂位與退款狀態、發票狀態與館方通知。
 
 ## 觀念說明（為什麼這樣設計）
 
