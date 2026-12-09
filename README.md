@@ -37,6 +37,10 @@ APT App 的使用說明，依[Diátaxis](https://diataxis.fr/)的方式分成教
 - [從通知前往上傳區](how-to/from-notification-to-upload.md)：收到上傳提醒後怎麼前往上傳區。
 - [DUPR 認證被退回後重新申請](how-to/reapply-after-rejection.md)：依退回理由調整後重新申請。
 
+### 排賽程
+
+- [開 DUPR 雙打活動時，分數區間怎麼設](how-to/set-dupr-doubles-rating-range.md)：報名分數區間設多窄，以及什麼時候會出現提示。
+
 ### 訂場
 
 - [取消訂位與退款](how-to/cancel-booking-and-refund.md)：怎麼取消訂位、取消期限與退款怎麼進行。
@@ -79,3 +83,7 @@ APT App 的使用說明，依[Diátaxis](https://diataxis.fr/)的方式分成教
 ### DUPR 成績上傳
 
 - [DUPR 一鍵上傳的設計理由](explanation/why-dupr-upload-works-this-way.md)：為什麼俱樂部要先認證、為什麼有些場次需要確認、為什麼由俱樂部而不是球員自己上傳。
+
+### 排賽程
+
+- [排賽程與 DUPR：為什麼有些場會標「差 ≥0.5」](explanation/dupr-half-point-gap-in-schedule.md)：DUPR 的 0.5 規則、試排怎麼標，以及可以怎麼調整。
