@@ -39,7 +39,7 @@ APT App 的使用說明，依[Diátaxis](https://diataxis.fr/)的方式分成教
 
 ### 排賽程
 
-- [開 DUPR 雙打活動時，分數區間怎麼設](how-to/set-dupr-doubles-rating-range.md)：報名分數區間設多窄，以及為什麼。
+- [開 DUPR 雙打活動時，分數區間怎麼設](how-to/set-dupr-doubles-rating-range.md)：報名分數區間設多窄，以及什麼時候會出現提示。
 
 ### 訂場
 
@@ -86,4 +86,4 @@ APT App 的使用說明，依[Diátaxis](https://diataxis.fr/)的方式分成教
 
 ### 排賽程
 
-- [排賽程與 DUPR：兩隊平均差 0.5 以上的場](explanation/dupr-half-point-gap-in-schedule.md)：DUPR 的 0.5 規則，以及排賽程時可以怎麼調整。
+- [排賽程與 DUPR：為什麼有些場會標「差 ≥0.5」](explanation/dupr-half-point-gap-in-schedule.md)：DUPR 的 0.5 規則、試排怎麼標，以及可以怎麼調整。
