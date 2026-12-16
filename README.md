@@ -53,6 +53,15 @@ APT App 的使用說明，依[Diátaxis](https://diataxis.fr/)的方式分成教
 - [封場／維修](how-to/venue-block-court.md)：封場、每週重複封場與撤銷封場。
 - [發票開立失敗時重試](how-to/venue-retry-invoice.md)：在待辦裡重試開立發票。
 - [場館黑名單](how-to/venue-blocklist.md)：封鎖球友在本館訂位、查看名單與移出。
+- [用點數付訂場費](how-to/use-points-at-checkout.md)：結帳時用場館點數折抵、取消時點數怎麼退。
+
+### 場館會員與點數（館方）
+
+- [找會員與會員列表](how-to/venue-find-member.md)：會員列表、篩選排序，用姓名、暱稱或完整手機找球友。
+- [加點與扣點](how-to/venue-adjust-points.md)：替球友加扣點、理由必填、上限與常見錯誤。
+- [設定會員等級與會籍](how-to/venue-member-tiers.md)：建立等級、一般開放天數、設會籍與到期日、取消會籍。
+- [會員卡面](how-to/venue-card-design.md)：上傳館預設卡面與等級專屬卡面、圖片規格與上傳失敗處理。
+- [已刪除帳號的點數](how-to/venue-deleted-account-points.md)：已刪帳號清單、保留哪些資料、標成已退費。
 
 ## 參考資料（查表用）
 
@@ -83,6 +92,10 @@ APT App 的使用說明，依[Diátaxis](https://diataxis.fr/)的方式分成教
 ### DUPR 成績上傳
 
 - [DUPR 一鍵上傳的設計理由](explanation/why-dupr-upload-works-this-way.md)：為什麼俱樂部要先認證、為什麼有些場次需要確認、為什麼由俱樂部而不是球員自己上傳。
+
+### 訂場
+
+- [場館會員卡與點數](explanation/venue-membership-and-points.md)：會員卡從哪裡來、會員提前訂、點數怎麼來怎麼用、刪除帳號時的點數。
 
 ### 排賽程
 

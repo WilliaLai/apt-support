@@ -2,7 +2,7 @@
 title: 館方後台入門（館方人員）
 type: tutorial
 audience: 館方人員（負責人、人員）
-updated: 2026-12-05
+updated: 2026-12-16
 ---
 
 # 館方後台入門（館方人員）
@@ -10,7 +10,7 @@ updated: 2026-12-05
 這篇帶你認識 APT 的館方後台。看完之後，你會知道：
 
 - 怎麼進入館方後台；
-- 「日曆」「待辦」「設定」三個分頁各看什麼；
+- 「日曆」「待辦」「會員」「設定」四個分頁各看什麼；
 - 怎麼打開一筆訂位的詳情。
 
 > 開始之前：你的 APT 帳號要先由 **APT 指派為場館的館方人員**。新增或移除館方人員只有 APT 能做，請聯絡 APT。館方人員能做哪些事，見[誰能做什麼](../reference/venue-admin-statuses-and-notifications.md#誰能做什麼)。
@@ -80,7 +80,21 @@ updated: 2026-12-05
 
 ---
 
-## 第 5 步：看設定
+## 第 5 步：看會員
+
+點「**會員**」分頁，可以看到本館的會員和點數。在這裡可以：
+
+- 用姓名、暱稱或完整手機號碼找球友；
+- 替球友加點或扣點；
+- 設定會員等級，把球友設成會員；
+- 上傳會員卡面；
+- 處理已刪除帳號的剩餘點數。
+
+各項的做法見下方「接下來」的連結。
+
+---
+
+## 第 6 步：看設定
 
 點「**設定**」分頁，可以看到場館資料、場地價格、館方人員、通知收件說明和場館黑名單。
 
@@ -96,4 +110,9 @@ updated: 2026-12-05
 - [館方取消訂位](../how-to/venue-cancel-booking.md)
 - [封場／維修](../how-to/venue-block-court.md)
 - [場館黑名單](../how-to/venue-blocklist.md)
+- [找會員與會員列表](../how-to/venue-find-member.md)
+- [加點與扣點](../how-to/venue-adjust-points.md)
+- [設定會員等級與會籍](../how-to/venue-member-tiers.md)
+- [會員卡面](../how-to/venue-card-design.md)
+- [已刪除帳號的點數](../how-to/venue-deleted-account-points.md)
 - [館方後台狀態與通知一覽](../reference/venue-admin-statuses-and-notifications.md)
