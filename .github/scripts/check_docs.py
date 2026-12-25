@@ -6,8 +6,10 @@
 import re
 import struct
 import sys
+import unicodedata
+from datetime import date
 from pathlib import Path
-from urllib.parse import unquote, urlsplit
+from urllib.parse import unquote
 
 FOLDERS = ("tutorials", "how-to", "reference", "explanation")
 TYPES = {"tutorials": "tutorial", "how-to": "how-to", "reference": "reference", "explanation": "explanation"}
@@ -16,10 +18,17 @@ HOSTS = {"diataxis.fr", "www.dupr.com", "dashboard.dupr.com"}
 EMAILS = {"pgc.advcourse@gmail.com"}  # 公開的客服信箱
 PHONES = {"0912345678"}  # 說明用的範例號碼
 ROOT_FILES = {"README.md", "_config.yml"}
-MAX_CHARS = 200_000  # 與 App 的單篇上限一致
+MAX_CHARS = 200_000
+PNG_CHUNKS = {b"IHDR", b"PLTE", b"tRNS", b"gAMA", b"cHRM", b"sRGB", b"pHYs", b"sBIT", b"bKGD", b"IDAT", b"IEND"}
 
 LINK = re.compile(r"(!?)\[([^\]]*)\]\(\s*<?([^)\s>]*)>?[^)]*\)")
-URL = re.compile(r"[A-Za-z][A-Za-z0-9+.-]*://[^\s)>\]\"'「」（），。]+")
+URL = re.compile(r"[A-Za-z][A-Za-z0-9+.-]*://[^\s)>\]]*")
+SAFE_URL = re.compile(r"https://([a-z0-9.-]+)(?:/[A-Za-z0-9._~/%#?=&+-]*)?")
+SEP = r"[ \t().\-\u2010-\u2015\u2212]*"
+MOBILE = re.compile(rf"(?<!\d)(?:\+?886{SEP}0?|0){SEP}9(?:{SEP}\d){{8}}(?!\d)")
+LANDLINE = re.compile(r"(?<!\d)(?:\+?886[ -]?|\(?0)[2-8]\d?\)?[ -]\d{3,4}[ -]?\d{4}(?!\d)")
+ID_CARD = re.compile(r"(?<![A-Za-z0-9])[A-Z][1289]\d{8}(?!\d)")
+SECRET = re.compile(r"(?:sk|pk|rk)_(?:live|test)_|sb_(?:secret|publishable)_|gh[pousr]_[A-Za-z0-9]{20}|github_pat_|eyJ[A-Za-z0-9_-]{20}|-----BEGIN|[a-z0-9]+\.supabase\.co")
 DOC_PATH = re.compile(r"[A-Za-z0-9_\-/]+\.md")
 
 
@@ -40,14 +49,17 @@ def anchors(body):
     return {slug(m) for m in re.findall(r"^#{1,6} +(.+?)\s*$", body, re.M)}
 
 
-def png_metadata(data):
+def png_extra(data):
+    """回傳 PNG 裡不需要的資料段名稱；沒有就回傳 None。"""
     pos = 8
     while pos + 8 <= len(data):
         size, kind = struct.unpack(">I4s", data[pos:pos + 8])
-        if kind in (b"tEXt", b"zTXt", b"iTXt", b"eXIf"):
-            return kind.decode()
+        if kind not in PNG_CHUNKS:
+            return kind.decode("latin-1")
         pos += size + 12
-    return None
+        if kind == b"IEND":
+            return None if pos == len(data) else "檔尾多出的資料"
+    return "檔案不完整"
 
 
 def check(root):
@@ -66,12 +78,14 @@ def check(root):
             data = p.read_bytes()
             if not data.startswith(b"\x89PNG\r\n\x1a\n"):
                 bad.append(f"{name}：不是 PNG 檔")
-            elif png_metadata(data):
-                bad.append(f"{name}：圖檔帶有附加資訊（{png_metadata(data)}），請先清除")
+            elif png_extra(data):
+                bad.append(f"{name}：圖檔帶有附加資訊（{png_extra(data)}），請先清除")
         else:
             bad.append(f"{name}：不在允許的位置或格式（文章放四個資料夾，圖片用 assets/*.png）")
     if "README.md" not in docs:
         return bad + ["缺少 README.md"]
+    if "_config.yml" in files and re.search(r"^(?!title: |lang: |$)", files["_config.yml"].read_text(encoding="utf-8"), re.M):
+        bad.append("_config.yml：只接受 title 和 lang")
 
     parsed = {}
     for name, text in docs.items():
@@ -85,7 +99,11 @@ def check(root):
         for key in ("title", "type", "audience", "updated"):
             if not meta.get(key):
                 bad.append(f"{name}：缺少 {key}")
-        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", meta.get("updated", "")):
+        try:
+            if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", meta.get("updated", "")):
+                raise ValueError
+            date.fromisoformat(meta["updated"])
+        except ValueError:
             bad.append(f"{name}：updated 要寫成 YYYY-MM-DD")
         if name != "README.md" and meta.get("type") != TYPES[name.split("/")[0]]:
             bad.append(f"{name}：type 和資料夾不符")
@@ -94,23 +112,30 @@ def check(root):
 
     listed = []
     for name, body in parsed.items():
-        visible = re.sub(r"<!--.*?-->", "", body, flags=re.S)
-        if re.search(r"<\s*/?\s*[A-Za-z!]", visible):
+        # 只有獨佔一行的註解才略過，避免用註解藏內容
+        visible = re.sub(r"^[ \t]*<!--[^\n]*?-->[ \t]*$", "", body, flags=re.M)
+        if visible.count("](") != len(LINK.findall(visible)):
+            bad.append(f"{name}：有連結的寫法無法檢查，請改成單純的 [文字](連結)")
+        if re.search(r"<[A-Za-z/!?]", visible):
             bad.append(f"{name}：不接受 HTML 標籤")
         if re.search(r"^\s*\[[^\]]+\]:", visible, re.M):
             bad.append(f"{name}：不接受參照式連結")
         if "{{" in body or "{%" in body:
             bad.append(f"{name}：不接受 Liquid 語法")
         for u in URL.findall(docs[name]):
-            parts = urlsplit(u)
-            if parts.scheme != "https" or parts.netloc not in HOSTS:
+            m = SAFE_URL.fullmatch(u)
+            if not m or m[1] not in HOSTS:
                 bad.append(f"{name}：外部網址不在允許清單：{u}")
         for e in re.findall(r"[\w.%+-]+@[\w-]+(?:\.[\w-]+)+", docs[name], re.A):
             if e not in EMAILS:
                 bad.append(f"{name}：出現未允許的 Email")
-        for n in re.findall(r"(?<!\d)09\d{2}[- ]?\d{3}[- ]?\d{3}(?!\d)", docs[name]):
-            if re.sub(r"[- ]", "", n) not in PHONES:
+        plain = unicodedata.normalize("NFKC", docs[name])
+        for n in MOBILE.findall(plain):
+            if re.sub(r"\D", "", n) not in PHONES:
                 bad.append(f"{name}：出現未允許的手機號碼")
+        for pattern, what in ((LANDLINE, "市話號碼"), (ID_CARD, "身分證字號"), (SECRET, "金鑰或內部網址")):
+            if pattern.search(plain):
+                bad.append(f"{name}：疑似出現{what}")
         for image, label, href in LINK.findall(visible):
             if URL.match(href):
                 continue
