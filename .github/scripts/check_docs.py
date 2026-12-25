@@ -3,6 +3,7 @@
 
 用法：python3 .github/scripts/check_docs.py [repo 根目錄]
 """
+import json
 import re
 import struct
 import sys
@@ -24,6 +25,8 @@ PNG_CHUNKS = {b"IHDR", b"PLTE", b"tRNS", b"gAMA", b"cHRM", b"sRGB", b"pHYs", b"s
 LINK = re.compile(r"(!?)\[([^\]]*)\]\(\s*<?([^)\s>]*)>?[^)]*\)")
 URL = re.compile(r"[A-Za-z][A-Za-z0-9+.-]*://[^\s)>\]]*")
 SAFE_URL = re.compile(r"https://([a-z0-9.-]+)(?:/[A-Za-z0-9._~/%#?=&+-]*)?")
+# 教學影片：只接受這個完整寫法，而且編號要在 .github/approved-videos.json
+VIDEO = re.compile(r"https://www\.youtube\.com/watch\?v=([A-Za-z0-9_-]{11})")
 SEP = r"[ \t().\-\u2010-\u2015\u2212]*"
 MOBILE = re.compile(rf"(?<!\d)(?:\+?886{SEP}0?|0){SEP}9(?:{SEP}\d){{8}}(?!\d)")
 LANDLINE = re.compile(r"(?<!\d)(?:\(0[2-8]\d?\)[ -]?|0[2-8]\d?[ -]|\+?886[ -]?[2-8]\d?[ -])\d{3,4}[ -]?\d{4}(?!\d)")
@@ -62,8 +65,29 @@ def png_extra(data):
     return "檔案不完整"
 
 
+def approved_videos(root, bad):
+    """回傳核可影片的編號。清單格式：[{"id": 11 碼, "title": 標題, "date": YYYY-MM-DD}]。"""
+    name = ".github/approved-videos.json"
+    try:
+        rows = json.loads((root / name).read_text(encoding="utf-8"))
+        ids = [r["id"] for r in rows]
+        for r in rows:
+            if set(r) != {"id", "title", "date"} or not re.fullmatch(r"[A-Za-z0-9_-]{11}", r["id"]) or not r["title"].strip():
+                raise ValueError
+            if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", r["date"]):
+                raise ValueError
+            date.fromisoformat(r["date"])
+        if len(set(ids)) != len(ids):
+            raise ValueError
+    except (OSError, ValueError, TypeError, KeyError, AttributeError):
+        bad.append(f"{name}：缺少清單或格式不對")
+        return set()
+    return set(ids)
+
+
 def check(root):
     bad = []
+    videos = approved_videos(root, bad)
     files = {p.relative_to(root).as_posix(): p for p in root.rglob("*")
              if (p.is_file() or p.is_symlink()) and p.relative_to(root).parts[0] not in (".git", ".github")}
     docs = {}
@@ -123,6 +147,11 @@ def check(root):
         if "{{" in body or "{%" in body:
             bad.append(f"{name}：不接受 Liquid 語法")
         for u in URL.findall(docs[name]):
+            v = VIDEO.fullmatch(u)
+            if v:
+                if v[1] not in videos:
+                    bad.append(f"{name}：影片不在核可清單：{u}")
+                continue
             m = SAFE_URL.fullmatch(u)
             if not m or m[1] not in HOSTS:
                 bad.append(f"{name}：外部網址不在允許清單：{u}")
@@ -138,6 +167,8 @@ def check(root):
                 bad.append(f"{name}：疑似出現{what}")
         for image, label, href in LINK.findall(visible):
             if URL.match(href):
+                if image and VIDEO.fullmatch(href):
+                    bad.append(f"{name}：影片要用文字連結，不能放在圖片語法裡：{href}")
                 continue
             if href.startswith("#"):
                 bad.append(f"{name}：頁內連結在 App 裡點不動：{href}")

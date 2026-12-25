@@ -16,3 +16,4 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 .github/scripts/check_docs.py
+      - run: python3 .github/scripts/test_check_docs.py
