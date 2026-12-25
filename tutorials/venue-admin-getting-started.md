@@ -2,7 +2,7 @@
 title: 館方後台入門（館方人員）
 type: tutorial
 audience: 館方人員（負責人、人員）
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 # 館方後台入門（館方人員）
@@ -88,7 +88,10 @@ updated: 2026-12-23
 - 替球友加點或扣點；
 - 設定會員等級，把球友設成會員；
 - 上傳會員卡面；
-- 處理已刪除帳號的剩餘點數。
+- 處理已刪除帳號的剩餘點數；
+- 管理場館黑名單。
+
+上方可以切換「**會員**」「**等級設定**」「**黑名單**」。
 
 各項的做法見下方「接下來」的連結。
 
@@ -100,14 +103,16 @@ updated: 2026-12-23
 
 | 子分頁 | 內容 |
 |---|---|
-| 報表 | 訂單報表和點數總帳。 |
+| 報表 | [訂單報表](../how-to/venue-report.md)和[點數總帳](../how-to/venue-point-ledger.md)。 |
 | 價格與場地 | 目前的場地價格，只能看。 |
-| 營業設定 | 營業時間、可預約時段單位、門禁提前開門，以及「館方人員」和「場館黑名單」的入口。 |
-| 加購品項、預約與取消、紀錄中心 | 尚未開放。 |
+| 加購品項 | [加購品項](../how-to/venue-addons.md)和[加人費](../how-to/venue-extra-people-fee.md)。 |
+| 營業設定 | [營業時間、時段單位、門禁提前開門、提前開燈](../how-to/venue-business-hours.md)，以及「[館方人員](../how-to/venue-staff.md)」的入口。 |
+| 預約與取消 | [訂場規則一覽](../how-to/venue-booking-rules.md)，可以修改付款保留時間。 |
+| 紀錄中心 | 尚未開放。 |
 
-**營業時間、可預約時段單位和門禁提前開門，負責人可以自己改，人員只能看。** 畫面上的「館主」就是負責人。價格、取消期限和其他訂場規則如需調整，請聯絡 APT。
+**營業設定、加購品項、加人費和付款保留時間，負責人可以自己改，人員只能看。** 畫面上的「館主」就是負責人。價格、取消期限和其他訂場規則如需調整，請聯絡 APT。
 
-負責人要新增或移除人員，請到「營業設定」的「**館方人員**」。對方要先有 APT 帳號，加入後的角色是「人員」。負責人不能移除自己，也不能移除其他負責人。
+負責人也可以[新增或移除館方人員](../how-to/venue-staff.md)。
 
 如果「營業設定」顯示「**尚未開放預約**」，代表球友端目前看不到這個場館，下方會列出原因。
 
@@ -124,4 +129,11 @@ updated: 2026-12-23
 - [設定會員等級與會籍](../how-to/venue-member-tiers.md)
 - [會員卡面](../how-to/venue-card-design.md)
 - [已刪除帳號的點數](../how-to/venue-deleted-account-points.md)
+- [訂單報表與匯出 Excel](../how-to/venue-report.md)
+- [點數總帳](../how-to/venue-point-ledger.md)
+- [管理加購品項](../how-to/venue-addons.md)
+- [設定加人費](../how-to/venue-extra-people-fee.md)
+- [預約與取消的設定](../how-to/venue-booking-rules.md)
+- [修改營業時間與時段](../how-to/venue-business-hours.md)
+- [新增或移除館方人員](../how-to/venue-staff.md)
 - [館方後台狀態與通知一覽](../reference/venue-admin-statuses-and-notifications.md)

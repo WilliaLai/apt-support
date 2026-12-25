@@ -2,7 +2,7 @@
 title: APT 支援中心
 type: reference
 audience: 團長、主辦、球員、球友、館方人員
-updated: 2026-12-05
+updated: 2026-12-25
 ---
 
 # APT 支援中心
@@ -53,7 +53,17 @@ APT App 的使用說明，依[Diátaxis](https://diataxis.fr/)的方式分成教
 - [封場／維修](how-to/venue-block-court.md)：封場、每週重複封場與撤銷封場。
 - [發票開立失敗時重試](how-to/venue-retry-invoice.md)：在待辦裡重試開立發票。
 - [場館黑名單](how-to/venue-blocklist.md)：封鎖球友在本館訂位、查看名單與移出。
+- [新增或移除館方人員](how-to/venue-staff.md)：負責人加入同事、移除人員。
 - [用點數付訂場費](how-to/use-points-at-checkout.md)：結帳時用場館點數折抵、取消時點數怎麼退。
+
+### 場館設定與報表（館方）
+
+- [訂單報表與匯出 Excel](how-to/venue-report.md)：查訂單、看懂實際入帳、匯出對帳檔案。
+- [點數總帳](how-to/venue-point-ledger.md)：全館加點、扣點、折抵、退回與收款紀錄。
+- [管理加購品項](how-to/venue-addons.md)：新增、修改、下架球友可以加購的品項。
+- [設定加人費](how-to/venue-extra-people-fee.md)：加人費怎麼算、怎麼開關和修改。
+- [預約與取消的設定](how-to/venue-booking-rules.md)：訂場規則在哪裡看、付款保留時間怎麼改。
+- [修改營業時間與時段](how-to/venue-business-hours.md)：營業時間、時段長度、提前開門與開燈。
 
 ### 場館會員與點數（館方）
 
