@@ -26,7 +26,7 @@ URL = re.compile(r"[A-Za-z][A-Za-z0-9+.-]*://[^\s)>\]]*")
 SAFE_URL = re.compile(r"https://([a-z0-9.-]+)(?:/[A-Za-z0-9._~/%#?=&+-]*)?")
 SEP = r"[ \t().\-\u2010-\u2015\u2212]*"
 MOBILE = re.compile(rf"(?<!\d)(?:\+?886{SEP}0?|0){SEP}9(?:{SEP}\d){{8}}(?!\d)")
-LANDLINE = re.compile(r"(?<!\d)(?:\+?886[ -]?|\(?0)[2-8]\d?\)?[ -]\d{3,4}[ -]?\d{4}(?!\d)")
+LANDLINE = re.compile(r"(?<!\d)(?:\(0[2-8]\d?\)[ -]?|0[2-8]\d?[ -]|\+?886[ -]?[2-8]\d?[ -])\d{3,4}[ -]?\d{4}(?!\d)")
 ID_CARD = re.compile(r"(?<![A-Za-z0-9])[A-Z][1289]\d{8}(?!\d)")
 SECRET = re.compile(r"(?:sk|pk|rk)_(?:live|test)_|sb_(?:secret|publishable)_|gh[pousr]_[A-Za-z0-9]{20}|github_pat_|eyJ[A-Za-z0-9_-]{20}|-----BEGIN|[a-z0-9]+\.supabase\.co")
 DOC_PATH = re.compile(r"[A-Za-z0-9_\-/]+\.md")
@@ -113,7 +113,7 @@ def check(root):
     listed = []
     for name, body in parsed.items():
         # 只有獨佔一行的註解才略過，避免用註解藏內容
-        visible = re.sub(r"^[ \t]*<!--[^\n]*?-->[ \t]*$", "", body, flags=re.M)
+        visible = re.sub(r"^[ \t]*<!--[^\n<>]*-->[ \t]*$", "", body, flags=re.M)
         if visible.count("](") != len(LINK.findall(visible)):
             bad.append(f"{name}：有連結的寫法無法檢查，請改成單純的 [文字](連結)")
         if re.search(r"<[A-Za-z/!?]", visible):
