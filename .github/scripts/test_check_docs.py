@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parents[2]
 DOC = "how-to/invite-booking-companions.md"
 OK = "abcDEF123_-"  # 假編號
 ROW = {"id": OK, "title": "測試影片", "date": "2026-12-25"}
+LIVE = json.loads((ROOT / ".github/approved-videos.json").read_text(encoding="utf-8"))  # 文章已在用的影片
 GOOD = f"https://www.youtube.com/watch?v={OK}"
 
 
@@ -20,7 +21,7 @@ class VideoLinks(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             root = Path(d).resolve() / "r"
             shutil.copytree(ROOT, root, ignore=shutil.ignore_patterns(".git", "__pycache__"))
-            (root / ".github/approved-videos.json").write_text(raw if raw is not None else json.dumps(list(rows)), encoding="utf-8")
+            (root / ".github/approved-videos.json").write_text(raw if raw is not None else json.dumps([*LIVE, *rows]), encoding="utf-8")
             with (root / DOC).open("a", encoding="utf-8") as f:
                 f.write(f"\n{line}\n")
             return check(root)
