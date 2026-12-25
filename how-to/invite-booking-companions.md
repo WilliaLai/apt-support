@@ -2,12 +2,16 @@
 title: 邀請同行者
 type: how-to
 audience: 球友（會員）
-updated: 2026-12-05
+updated: 2026-12-26
 ---
 
 # 邀請同行者
 
 訂位成立後，訂位人可以邀請一起打球的 APT 會員當「同行者」。同行者接受後，可以在「我的預約」看到這筆訂位，並在開門時段內用自己的會員 QR Code 開門。
+
+![朋友進不了門？3 步，把他加進訂位](../assets/video-invite-booking-companions.png)
+
+[**看影片：3 步把朋友加進訂位（23 秒）**](https://www.youtube.com/watch?v=GRJdjPxnH9M)
 
 ## 邀請別人（訂位人）
 
