@@ -11,7 +11,7 @@ updated: 2026-12-26
 
 ![朋友進不了門？3 步，把他加進訂位](../assets/video-invite-booking-companions.png)
 
-[**看影片：3 步把朋友加進訂位（23 秒）**](https://www.youtube.com/watch?v=GRJdjPxnH9M)
+[看影片：3 步把朋友加進訂位（23 秒）](https://www.youtube.com/watch?v=GRJdjPxnH9M)
 
 ## 邀請別人（訂位人）
 
