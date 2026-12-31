@@ -2,7 +2,7 @@
 title: APT 支援中心
 type: reference
 audience: 團長、主辦、球員、球友、館方人員
-updated: 2026-12-25
+updated: 2026-12-31
 ---
 
 # APT 支援中心
@@ -43,7 +43,7 @@ APT App 的使用說明，依[Diátaxis](https://diataxis.fr/)的方式分成教
 
 ### 訂場
 
-- [取消訂位與退款](how-to/cancel-booking-and-refund.md)：怎麼取消訂位、取消期限與退款怎麼進行。
+- [取消訂位與退款](how-to/cancel-booking-and-refund.md)：怎麼取消訂位、免費取消期限與退款怎麼進行。
 - [填寫發票資訊](how-to/fill-invoice-info.md)：手機條碼、捐贈、公司統編或會員載具怎麼選、怎麼填。
 - [付款沒有成功怎麼辦](how-to/booking-payment-problems.md)：付款失敗、逾時、確認中或已付款但訂位沒成立時的處理。
 - [邀請同行者](how-to/invite-booking-companions.md)：邀請會員一起打球、回覆邀請、退出訂位。
